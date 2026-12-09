@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ops! Distribuidora · Catálogo de produtos</title>
+  <meta name="description" content="Catálogo digital da Ops! Distribuidora, em Carangola (MG): açaí do pote de 1 litro ao balde de 10 litros, embalagens de isopor, copos e tampas.">
+  <meta name="theme-color" content="#E11D2E">
+  <meta property="og:title" content="Ops! Distribuidora · Catálogo de produtos">
+  <meta property="og:description" content="Açaí e embalagens organizados por categoria e tamanho.">
+  <meta property="og:image" content="assets/img/marca/logo-original.png">
+  <link rel="icon" href="assets/img/marca/logo-original.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#catalogo">Pular para o catálogo</a>
+
+  <!-- ============================================================ HEADER -->
+  <header class="topbar" id="topo">
+    <div class="wrap topbar__in">
+      <a class="brand" href="#inicio" aria-label="Ops! Distribuidora, início">
+        <img src="assets/img/marca/logo-original.png" alt="Ops! distribuidora" width="48" height="48">
+      </a>
+
+      <nav class="nav" aria-label="Categorias">
+        <ul class="nav__list" id="navList"><!-- preenchido por app.js --></ul>
+      </nav>
+
+      <div class="topbar__actions">
+        <button class="icon-btn" id="openSearch" type="button" aria-label="Buscar produto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a class="btn btn--red btn--sm hide-sm" id="ctaHeader" href="#contato">Fale conosco</a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- menu mobile -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Menu principal">
+      <ul id="mobileList"></ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--red btn--block" data-wa href="#">Chamar no WhatsApp</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================ HERO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-enter="1"><span class="dot"></span> Distribuidora em Carangola · MG</p>
+          <h1 data-enter="2">Açaí e embalagens para abastecer o seu negócio.</h1>
+          <p class="lead" data-enter="3">Do pote de 1 litro ao balde de 10 litros, com hamburgueiras, marmitex, cumbucas, copos e tampas. Tudo organizado por categoria e tamanho.</p>
+
+          <form class="hero-search" role="search" data-enter="4" onsubmit="return false">
+            <label class="sr-only" for="heroSearch">Buscar produto pelo nome</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="heroSearch" type="search" placeholder="Buscar produto: açaí zero, copo 500 ml…" autocomplete="off">
+            <a class="btn btn--red" href="#catalogo">Ver catálogo</a>
+          </form>
+
+          <ul class="hero__facts" data-enter="5">
+            <li><strong id="factProdutos">—</strong><span>produtos no catálogo</span></li>
+            <li><strong>5</strong><span>tamanhos de açaí</span></li>
+            <li><strong id="factCategorias">—</strong><span>categorias</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__stage" data-enter="3" aria-hidden="true">
+          <div class="stage">
+            <div class="stage__ring"></div>
+            <img class="stage__img stage__img--a" src="assets/img/produtos/acai-premium-10l.png" alt="">
+            <img class="stage__img stage__img--b" src="assets/img/produtos/acai-ninho-1l.png" alt="">
+            <img class="stage__img stage__img--c" src="assets/img/produtos/acai-zero.png" alt="">
+            <img class="stage__img stage__img--d" src="assets/img/produtos/acai-morango-1l.png" alt="">
+            <span class="stage__tag stage__tag--1">10 L</span>
+            <span class="stage__tag stage__tag--2">1 L</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= CATEGORIAS -->
+    <section class="cats" id="categorias" aria-labelledby="catsTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Categorias</p>
+          <h2 id="catsTitle">Escolha por onde começar.</h2>
+        </div>
+        <div class="cats__grid" id="catsGrid"><!-- app.js --></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= CATÁLOGO -->
+    <div class="catalog" id="catalogo">
+      <!-- barra fixa de navegação + busca -->
+      <div class="catbar" id="catbar">
+        <div class="wrap catbar__in">
+          <div class="catbar__tabs" id="catbarTabs" role="list"></div>
+          <label class="catbar__search">
+            <span class="sr-only">Buscar produto</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Buscar produto" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p class="search-status" id="searchStatus" aria-live="polite" hidden></p>
+      </div>
+
+      <div id="sections"><!-- seções de categoria geradas por app.js --></div>
+
+      <div class="wrap">
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </div>
+          <h3>Nenhum produto encontrado</h3>
+          <p>Tente outro nome ou tamanho, como “zero”, “copo” ou “10 L”.</p>
+          <button class="btn btn--ghost" type="button" id="clearSearch">Limpar busca</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================== CONTATO -->
+    <section class="contact" id="contato" aria-labelledby="contactTitle">
+      <div class="wrap">
+        <div class="contact__card">
+          <div class="contact__copy">
+            <img class="contact__logo" src="assets/img/marca/logo-original.png" alt="" width="88" height="88">
+            <h2 id="contactTitle">Gostou de algum produto?<br>Fale com a Ops!</h2>
+            <p>Consulte disponibilidade e condições direto com a nossa equipe.</p>
+            <div class="contact__actions">
+              <a class="btn btn--white" data-wa href="#">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="wa"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/><path d="M8.5 7.8c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.5.9 1.2 1.6 2.1 2.2.3.2.5.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.5-1.4.8-2.3.6-1.6-.4-3.3-1.5-4.6-3-1-1.2-1.6-2.4-1.6-3.4 0-.8.3-1.4.6-1.8Z" class="wa__phone"/></svg>
+                Chamar no WhatsApp
+              </a>
+              <a class="btn btn--outline-white" id="mapLink" href="#" target="_blank" rel="noopener">Como chegar</a>
+            </div>
+          </div>
+          <ul class="contact__list">
+            <li>
+              <span class="contact__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+              <div><small>Telefone e WhatsApp</small><strong id="ctPhone"></strong></div>
+            </li>
+            <li>
+              <span class="contact__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><small>Endereço</small><strong id="ctAddress"></strong><span id="ctCity"></span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div class="footer__brand">
+        <img src="assets/img/marca/logo-original.png" alt="" width="36" height="36">
+        <span>Ops! Distribuidora · Catálogo digital</span>
+      </div>
+      <p class="footer__note">Catálogo apenas para consulta. Imagens de embalagens são ilustrativas.</p>
+      <p class="footer__copy">© <span id="year"></span> Ops! Distribuidora</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/ilustracoes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
