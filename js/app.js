@@ -50,12 +50,25 @@
     `<li style="--i:${n}"><a href="${i.href}"><span>${esc(i.label)}</span>${i.soon ? '<em>Em breve</em>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</a></li>`).join('');
 
   /* ---------- cards de categoria ---------- */
-  $('#catsGrid').innerHTML = CAT.map((c, i) => {
+  // até 3 produtos diferentes de cada categoria, para a vitrine do card
+  const vitrine = (c) => {
+    const vistos = new Set(); const out = [];
+    c.grupos.forEach(g => g.produtos.forEach(p => {
+      const k = p.imagem || p.ilustracao;
+      if (k && !vistos.has(k) && out.length < 3) { vistos.add(k); out.push(p); }
+    }));
+    return out.map((p, j) => `<span class="cat-card__pic" style="--j:${j}">${p.imagem
+      ? `<img src="${esc(p.imagem)}" alt="" loading="lazy" decoding="async">`
+      : window.ILUSTRACAO(p.ilustracao, 1)}</span>`).join('');
+  };
+  const emBreve = CAT.filter(c => c.status !== 'ativo');
+  $('#catsGrid').innerHTML = ativos.map((c, i) => {
     const n = contar(c);
-    const soon = c.status !== 'ativo';
-    const thumbs = soon ? '' : c.grupos.slice(0, 5).map(g => `<span>${esc(g.rotulo)}</span>`).join('');
+    const soon = false;
+    const thumbs = c.grupos.slice(0, 5).map(g => `<span>${esc(g.rotulo)}</span>`).join('');
     return `
-      <a class="cat-card ${soon ? 'is-soon' : ''}" href="#${c.id}" data-reveal style="--d:${i * 70}ms">
+      <a class="cat-card" href="#${c.id}" data-reveal style="--d:${i * 70}ms">
+        <span class="cat-card__pics" aria-hidden="true">${vitrine(c)}</span>
         <span class="cat-card__icon">${icon(c.icone)}</span>
         <span class="cat-card__body">
           <strong>${esc(c.nome)}</strong>
@@ -67,7 +80,13 @@
           <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </span>
       </a>`;
-  }).join('');
+  }).join('') + (emBreve.length ? `
+      <div class="cats__soon" data-reveal style="--d:${ativos.length * 70}ms">
+        <span class="cats__soon-label">Em breve</span>
+        ${emBreve.map(c => `<a class="soon-pill" href="#${c.id}">${icon(c.icone)}<span>${esc(c.nome)}</span></a>`).join('')}
+        <a class="cats__soon-wa" data-wa href="#">Perguntar no WhatsApp</a>
+      </div>` : '');
+  $$('#catsGrid [data-wa]').forEach(a => { a.href = waURL; a.target = '_blank'; a.rel = 'noopener'; });
 
   /* ---------- barra de categorias do catálogo ---------- */
   $('#catbarTabs').innerHTML = CAT.map(c =>

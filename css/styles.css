@@ -230,11 +230,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .stage__tag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin-right: 8px; vertical-align: 1px; }
 .stage__tag--1 { left: 2%; top: 28%; }
 .stage__tag--2 { right: 0; bottom: 9%; }
+.stage__tag--3 { left: -2%; top: 64%; }
+.stage__tag--3::before { background: var(--red); }
+/* pacotes de polpa atrás dos potes */
+.stage__img--e { width: 31%; right: -4%; top: -3%; z-index: 1; transform: rotate(12deg); }
+.stage__img--f { width: 28%; left: -5%; top: 34%; z-index: 1; transform: rotate(-13deg); }
 @media (hover: hover) and (pointer: fine) {
   .stage:hover .stage__img--a { transform: translateY(-6px); }
   .stage:hover .stage__img--c { transform: translateY(-4px) rotate(2deg); }
   .stage:hover .stage__img--b { transform: translateY(-3px); }
   .stage:hover .stage__img--d { transform: translateY(-5px); }
+  .stage:hover .stage__img--e { transform: translateY(-6px) rotate(15deg); }
+  .stage:hover .stage__img--f { transform: translateY(-4px) rotate(-17deg); }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -253,7 +260,34 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .section-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
 .section-head h2 { font-size: clamp(30px, 4vw, 44px); }
 
-.cats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cats__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* vitrine de produtos no canto do card */
+.cat-card__pics { position: absolute !important; right: 12px; top: 8px; width: 200px; height: 100px; z-index: 1; pointer-events: none; }
+.cat-card:has(.cat-card__pics) .cat-card__icon { margin-bottom: 26px; }
+.cat-card__pic {
+  position: absolute; top: 0; width: 92px; aspect-ratio: 1; right: calc(var(--j) * 54px);
+  transform: rotate(calc((var(--j) - 1) * -7deg)) translateY(calc(var(--j) * 6px));
+  z-index: calc(3 - var(--j)); transition: transform .45s var(--ease-out);
+}
+.cat-card__pic img, .cat-card__pic svg { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(15,27,51,.22)); }
+.cat-card__pic svg { stroke: none; }
+.cat-card::after { right: -30px; top: -50px; width: 220px; height: 220px; }
+@media (hover: hover) and (pointer: fine) {
+  .cat-card:hover .cat-card__pic { transform: rotate(calc((var(--j) - 1) * -10deg)) translateY(calc(var(--j) * 6px - 6px)); }
+}
+
+/* categorias em breve: faixa compacta */
+.cats__soon {
+  grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
+  padding: 14px 18px; border: 1px dashed var(--line-2); border-radius: var(--r-lg); background: #fff;
+}
+.cats__soon-label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin-right: 4px; }
+.soon-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font-weight: 600; font-size: 14.5px; text-decoration: none; transition: background .2s; }
+.soon-pill svg { width: 18px; height: 18px; color: var(--muted); }
+.soon-pill:hover { background: var(--blue-50); color: var(--blue); }
+.cats__soon-wa { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--red); text-decoration: none; }
+.cats__soon-wa:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cat-card {
   position: relative; display: flex; flex-direction: column; gap: 18px; min-height: 260px;
   padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg);
