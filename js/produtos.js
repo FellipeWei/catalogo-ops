@@ -25,6 +25,10 @@
 
 const IMG = 'assets/img/produtos/';
 const POLPA = 'assets/img/produtos/polpas/polpa-';
+const POL = 'assets/img/produtos/polpas/';
+const QJ = 'assets/img/produtos/queijos/';
+const BB = 'assets/img/produtos/bebidas/';
+const CP = 'assets/img/produtos/complementos/';
 
 window.CATALOGO = [
   /* ------------------------------------------------------------- AÇAÍ */
@@ -131,6 +135,65 @@ window.CATALOGO = [
           { nome: 'Polpa Detox Energia',    volume: '100 g', descricao: 'Laranja, morango, beterraba, cenoura e gengibre.', marca: 'Vitale Frutti', imagem: POLPA + 'detox-energia.png' },
           { nome: 'Polpa Detox Equilíbrio', volume: '100 g', descricao: 'Abacaxi, limão, hortelã, couve e gengibre.', marca: 'Vitale Frutti', imagem: POLPA + 'detox-equilibrio.png' }
         ]
+      },
+      {
+        id: 'frutas-congeladas',
+        titulo: 'Frutas congeladas',
+        rotulo: 'Congeladas',
+        produtos: [
+          { nome: 'Morango Congelado', volume: '1 kg', descricao: '', marca: 'Vitale Frutti', imagem: POL + 'morango-congelado-vitale.png' },
+          { nome: 'Frutas Vermelhas', volume: '1 kg', descricao: 'Morango, amora e framboesa.', marca: 'Vitale Frutti', imagem: POL + 'frutas-vermelhas-vitale.png' }
+        ]
+      }
+    ]
+  },
+
+  /* ---------------------------------------- SORVETES E COMPLEMENTOS */
+  {
+    id: 'complementos',
+    nome: 'Sorvetes e Complementos',
+    icone: 'sorvete',
+    status: 'ativo',
+    resumo: 'Sorvetes, coberturas, confeitos e casquinhas para o açaí.',
+    grupos: [
+      {
+        id: 'sorvetes',
+        titulo: 'Sorvetes',
+        rotulo: 'Sorvetes',
+        produtos: [
+          { nome: 'Sorvete Sol e Neve', volume: '1,5 L', descricao: 'Napolitano, tri sabor, flocos, creme e morango.', marca: 'Sol e Neve', imagem: CP + 'sorvete-sol-e-neve.png', estilo: 'branco' },
+          { nome: 'Sorvete Super Napolitano', volume: '2 L', descricao: '', marca: 'Sol e Neve', imagem: CP + 'sorvete-napolitano-sol-e-neve.png' },
+          { nome: 'Sorvete Zero Açúcar', volume: '1 L', descricao: 'Baunilha com morango e chocolate.', marca: 'Sol e Neve', imagem: CP + 'sorvete-zero-sol-e-neve.png' },
+          { nome: 'Chup Chup de Sorvete', volume: 'Unidade', descricao: 'Chocolate, leitinho e morango.', marca: 'Gelatoon', imagem: CP + 'gelatoon.png' },
+          { nome: 'Franuí', volume: 'Pote', descricao: 'Framboesas cobertas com chocolate.', marca: 'Franuí', imagem: CP + 'franui.png' }
+        ]
+      },
+      {
+        id: 'coberturas',
+        titulo: 'Coberturas e confeitos',
+        rotulo: 'Coberturas',
+        produtos: [
+          { nome: 'Coloreti', volume: '1 kg', descricao: 'Confeito de chocolate colorido.', marca: 'Jazam', imagem: CP + 'coloreti.png' },
+          { nome: 'Chocomais Top Meio Amargo', volume: 'Pacote', descricao: '', marca: 'Jazam', imagem: CP + 'chocomais-top-jazam.png' },
+          { nome: 'Cobertura sabor Chocolate', volume: '1,01 kg', descricao: 'Ao leite, meio amargo e branco.', marca: 'Dr. Oetker', imagem: CP + 'cobertura-dr-oetker.png' },
+          { nome: 'Doce de Leite', volume: '400 g', descricao: 'Tradicional e com coco.', marca: 'Viçosa', imagem: CP + 'doce-de-leite-vicosa.png' },
+          { nome: 'Creme Leitinho Recheio Artesanal', volume: '1 kg', descricao: '', marca: '', imagem: CP + 'creme-leitinho.png' },
+          { nome: 'Leite em Pó Integral Ninho', volume: '380 g', descricao: '', marca: 'Nestlé', imagem: CP + 'leite-ninho.png' },
+          { nome: 'Mistura em Pó para Açaí', volume: '1 kg', descricao: 'Composto lácteo para o preparo do açaí.', marca: 'Energia Natural', imagem: CP + 'complemento-lacteo-energia-natural.png' },
+          { nome: 'Granola', volume: '1 kg', descricao: '', marca: 'Energia Natural', imagem: CP + 'granola-energia-natural.png' },
+          { nome: 'Farofa de Amendoim', volume: '1,05 kg', descricao: '', marca: 'Mandubim', imagem: CP + 'farofa-amendoim-mandubim.png' },
+          { nome: 'Amendoim Torrado Granulado', volume: '1,05 kg', descricao: '', marca: 'Mandubim', imagem: CP + 'amendoim-granulado-mandubim.png' }
+        ]
+      },
+      {
+        id: 'casquinhas',
+        titulo: 'Casquinhas e cones',
+        rotulo: 'Casquinhas',
+        produtos: [
+          { nome: 'Kasketes Casquinha de Sorvete', volume: '18 un', descricao: '', marca: 'Barion', imagem: CP + 'kasketes-barion.png' },
+          { nome: 'Tubetes sem Recheio', volume: '1 kg', descricao: '', marca: 'Barion', imagem: CP + 'tubetes-barion.png' },
+          { nome: 'Cascão', volume: '10 un', descricao: '', marca: '', imagem: CP + 'cascao.png' }
+        ]
       }
     ]
   },
@@ -196,22 +259,95 @@ window.CATALOGO = [
     ]
   },
 
-  /* ---------------------------------------------- PRÓXIMAS CATEGORIAS */
+  /* ---------------------------------------------- QUEIJOS E BEBIDAS */
   {
     id: 'queijos',
     nome: 'Queijos',
     icone: 'queijos',
-    status: 'em-breve',          // troque para 'ativo' ao cadastrar produtos
-    resumo: 'Categoria em preparação.',
-    grupos: []
+    status: 'ativo',
+    resumo: 'Queijos finos, de coalho e requeijões.',
+    grupos: [
+      {
+        id: 'queijos-pecas',
+        titulo: 'Queijos',
+        rotulo: 'Queijos',
+        produtos: [
+          { nome: 'Queijo tipo Camembert', volume: '125 g', descricao: '', marca: 'São Vicente', imagem: QJ + 'queijo-camembert-sao-vicente.png' },
+          { nome: 'Queijo Brie', volume: '125 g', descricao: '', marca: 'Président', imagem: QJ + 'queijo-brie-president.png' },
+          { nome: 'Queijo tipo Maasdam', volume: '160 g', descricao: '', marca: 'Président', imagem: QJ + 'queijo-maasdam-president.png' },
+          { nome: 'Queijo de Coalho', volume: 'Pacote', descricao: 'Ideal para churrasco.', marca: 'Godam', imagem: QJ + 'queijo-coalho-godam.png', estilo: 'branco' },
+          { nome: 'Queijo Romeu e Julieta', volume: 'Peça', descricao: '', marca: '', imagem: QJ + 'queijo-romeu-e-julieta.png' },
+          { nome: 'Provolone Recheado com Salaminho', volume: 'Peça', descricao: '', marca: '', imagem: QJ + 'provolone-recheado-salaminho.png' },
+          { nome: 'Provolone Desidratado', volume: 'Pote', descricao: 'Lemon pepper, tradicional e chimichurri.', marca: '', imagem: QJ + 'provolone-desidratado.png' },
+          { nome: 'Fondue de Queijo', volume: '400 g', descricao: '', marca: 'Sabor da Serra', imagem: QJ + 'fondue-sabor-da-serra.png' }
+        ]
+      },
+      {
+        id: 'queijos-cremosos',
+        titulo: 'Requeijões e cremes',
+        rotulo: 'Cremosos',
+        produtos: [
+          { nome: 'Requeijão Cremoso com Queijo Azul', volume: '200 g', descricao: '', marca: 'Président', imagem: QJ + 'creme-azul-president.png' },
+          { nome: 'Creme de Ricota', volume: '200 g', descricao: '', marca: 'Président', imagem: QJ + 'creme-ricota-president.png' },
+          { nome: 'Requeijão em Barra', volume: 'Barra', descricao: '', marca: 'Dois Irmãos', imagem: QJ + 'requeijao-barra-dois-irmaos.png' }
+        ]
+      }
+    ]
   },
   {
     id: 'bebidas',
     nome: 'Bebidas',
     icone: 'bebidas',
-    status: 'em-breve',
-    resumo: 'Categoria em preparação.',
-    grupos: []
+    status: 'ativo',
+    resumo: 'Destilados, vinhos, energéticos e refrescos.',
+    grupos: [
+      {
+        id: 'destilados',
+        titulo: 'Destilados e licores',
+        rotulo: 'Destilados',
+        produtos: [
+          { nome: 'Gin Theros', volume: '900 ml', descricao: '', marca: 'Theros', imagem: BB + 'gin-theros.png', estilo: 'branco' },
+          { nome: 'Gin Intencion', volume: 'Garrafa', descricao: 'Vários sabores.', marca: 'Intencion', imagem: BB + 'gin-intencion.png' },
+          { nome: "Gin Rock's", volume: 'Garrafa', descricao: 'Vários sabores.', marca: "Rock's", imagem: BB + 'gin-rocks.png', estilo: 'branco' },
+          { nome: 'Vodka Ninnoff', volume: '900 ml', descricao: '', marca: 'Ninnoff', imagem: BB + 'vodka-ninnoff.png', estilo: 'branco' },
+          { nome: 'Campari', volume: '998 ml', descricao: '', marca: 'Campari', imagem: BB + 'campari.png' },
+          { nome: 'Whisky Red Label', volume: '750 ml', descricao: '', marca: 'Johnnie Walker', imagem: BB + 'whisky-red-label.png' },
+          { nome: 'Amarula', volume: 'Garrafa', descricao: '', marca: 'Amarula', imagem: BB + 'amarula.png' }
+        ]
+      },
+      {
+        id: 'vinhos',
+        titulo: 'Vinhos e espumantes',
+        rotulo: 'Vinhos',
+        produtos: [
+          { nome: 'Vinho Las Perdices', volume: 'Garrafa', descricao: '', marca: 'Las Perdices', imagem: BB + 'vinho-las-perdices.png' },
+          { nome: 'Vinho Reservado', volume: 'Garrafa', descricao: '', marca: 'Santa Carolina', imagem: BB + 'vinho-santa-carolina.png' },
+          { nome: 'Espumante Saint Germain', volume: 'Garrafa', descricao: 'Brut, demi-sec, moscatel e demi-sec rosé.', marca: 'Saint Germain', imagem: BB + 'espumante-saint-germain.png', estilo: 'branco' },
+          { nome: 'Espumante Chandon', volume: 'Garrafa', descricao: '', marca: 'Chandon', imagem: BB + 'espumante-chandon.png', estilo: 'branco' }
+        ]
+      },
+      {
+        id: 'energeticos',
+        titulo: 'Energéticos',
+        rotulo: 'Energéticos',
+        produtos: [
+          { nome: 'Energético Jack Power', volume: '2 L', descricao: '', marca: 'Jack Power', imagem: BB + 'energetico-jack-power.png' },
+          { nome: 'Energético Baly', volume: '2 L', descricao: 'Vários sabores.', marca: 'Baly', imagem: BB + 'energetico-baly-2l.png' },
+          { nome: 'Energético Baly Lata', volume: '473 ml', descricao: 'Melancia e tradicional.', marca: 'Baly', imagem: BB + 'energetico-baly-lata.png' }
+        ]
+      },
+      {
+        id: 'refrescos',
+        titulo: 'Refrescos e lácteos',
+        rotulo: 'Refrescos',
+        produtos: [
+          { nome: 'Guaravita', volume: '290 ml', descricao: '', marca: 'Guaravita', imagem: BB + 'guaravita.png' },
+          { nome: 'Gelo Saborizado Coco Beats', volume: 'Unidade', descricao: 'Água de coco, uva, maçã verde, morango, maracujá, limão e laranja.', marca: 'Coco Beats', imagem: BB + 'gelo-coco-beats.png' },
+          { nome: 'Iogurte', volume: '900 g', descricao: 'Vários sabores.', marca: 'Jamila', imagem: BB + 'iogurte-jamila.png' },
+          { nome: 'Whey Shake Pro', volume: '300 g', descricao: '', marca: 'Yofruta', imagem: BB + 'whey-shake-yofruta.png' }
+        ]
+      }
+    ]
   }
 ];
 

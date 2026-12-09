@@ -19,6 +19,7 @@
     embalagens: '<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
     queijos: '<path d="M3 17 14 5l7 7v5Z"/><path d="M3 17h18"/><circle cx="10" cy="14" r="1.3"/><circle cx="15.5" cy="13" r="1"/>',
     bebidas: '<path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3Z"/><path d="M8 12h8"/>',
+    sorvete: '<path d="M7 10a5 5 0 0 1 10 0"/><path d="M6 10h12l-6 11Z"/><path d="m9 13 4 4M12 11.5l3 3"/>',
     padrao: '<rect x="4" y="4" width="16" height="16" rx="3"/>'
   };
   const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.padrao}</svg>`;
@@ -106,7 +107,7 @@
     const busca = norm([p.nome, p.volume, p.marca, p.descricao, cat.nome].join(' '));
     return `
       <article class="card" data-search="${esc(busca)}" data-reveal style="--d:${(idx % 6) * 60}ms">
-        <div class="card__media ${p.imagem ? 'has-photo' : 'is-art'}${p.estilo === 'foto' ? ' is-framed' : ''}">
+        <div class="card__media ${p.imagem ? 'has-photo' : 'is-art'}${p.estilo === 'foto' ? ' is-framed' : ''}${p.estilo === 'branco' ? ' is-white' : ''}">
           ${media(p, cat)}
           <span class="card__size">${esc(p.volume.length > 8 ? '' : p.volume)}</span>
         </div>
