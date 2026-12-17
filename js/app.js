@@ -333,5 +333,46 @@
   }, { passive: true });
   onScroll();
 
+  /* ---------- 3D: inclinação dos cards e palco do hero ---------- */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const tilt = (sel, max) => {
+      document.addEventListener('pointermove', (e) => {
+        const el = e.target.closest && e.target.closest(sel);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.classList.add('is-tilting');
+        el.style.setProperty('--ry', ((x - .5) * 2 * max).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((.5 - y) * 2 * max).toFixed(2) + 'deg');
+        el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      }, { passive: true });
+      document.addEventListener('pointerout', (e) => {
+        const el = e.target.closest && e.target.closest(sel);
+        if (!el || el.contains(e.relatedTarget)) return;
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
+      });
+    };
+    tilt('.card', 7);
+    tilt('.cat-card', 5);
+
+    const stage = $('.stage'), hero = $('.hero');
+    if (stage && hero) {
+      hero.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+        const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        stage.classList.add('is-3d');
+        stage.style.setProperty('--sy', (x * 22).toFixed(2) + 'deg');
+        stage.style.setProperty('--sx', (-y * 16).toFixed(2) + 'deg');
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => {
+        stage.classList.remove('is-3d');
+        stage.style.setProperty('--sx', '0deg'); stage.style.setProperty('--sy', '0deg');
+      });
+    }
+  }
+
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 })();

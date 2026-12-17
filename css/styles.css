@@ -616,3 +616,40 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
   [data-enter], .js-reveal [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* =====================================================================
+   3D — transformações CSS (perspective, rotateX/Y, translateZ)
+   ===================================================================== */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* palco do hero: gira em 3D seguindo o mouse; cada produto em uma profundidade */
+  .hero__stage { perspective: 1100px; }
+  .stage {
+    transform-style: preserve-3d;
+    transform: rotateX(var(--sx, 0deg)) rotateY(var(--sy, 0deg));
+    transition: transform .5s var(--ease-out);
+  }
+  .stage.is-3d { transition: transform .12s linear; }
+  .stage::before, .stage::after { transform: translateZ(-30px); }
+  .stage__ring { transform: translateZ(-60px); }
+  .stage__img--e, .stage__img--f { translate: 0 0 20px; }
+  .stage__img--a, .stage__img--c { translate: 0 0 60px; }
+  .stage__img--b, .stage__img--d { translate: 0 0 95px; }
+
+  /* cards: inclinação 3D com brilho que acompanha o mouse */
+  .card, .cat-card { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; }
+  .js-reveal .card.is-in:hover, .card:hover {
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
+  }
+  .js-reveal .cat-card.is-in:hover, .cat-card:hover {
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px);
+  }
+  .card.is-tilting, .cat-card.is-tilting { transition: transform .1s linear, box-shadow .25s var(--ease), border-color .25s var(--ease); }
+  .card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+    background: radial-gradient(320px circle at var(--gx) var(--gy), rgba(255,255,255,.55), rgba(255,255,255,0) 60%);
+    opacity: 0; transition: opacity .3s var(--ease);
+  }
+  .card:hover::after { opacity: 1; }
+  .card:hover .card__media img { transform: scale(1.06) translate(calc(var(--ry) * -0.9), calc(var(--rx) * 0.9)); }
+}
+.card { position: relative; }
