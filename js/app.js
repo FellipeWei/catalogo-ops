@@ -310,18 +310,36 @@
   };
   syncTheme();
   themeBtn.addEventListener('click', () => {
+    if (themeBtn.dataset.busy) return;
     const dark = document.documentElement.dataset.theme !== 'dark';
-    if (reduce || !document.startViewTransition) { setTheme(dark); return; }
     const r = themeBtn.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const t = document.startViewTransition(() => setTheme(dark));
-    t.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${raio}px at ${x}px ${y}px)`] },
-        { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' }
-      );
-    }).catch(() => {});
+    const de = `circle(0px at ${x}px ${y}px)`, ate = `circle(${raio}px at ${x}px ${y}px)`;
+    const DUR = 800, EASE = 'cubic-bezier(.65,0,.35,1)';
+    themeBtn.dataset.busy = '1';
+    const fim = () => { delete themeBtn.dataset.busy; };
+
+    // navegadores modernos: a página nova aparece dentro do círculo que cresce
+    if (document.startViewTransition) {
+      const t = document.startViewTransition(() => setTheme(dark));
+      t.ready.then(() => {
+        document.documentElement.animate({ clipPath: [de, ate] },
+          { duration: DUR, easing: EASE, pseudoElement: '::view-transition-new(root)' });
+      }).catch(() => {});
+      t.finished.finally(fim);
+      return;
+    }
+
+    // plano B: um círculo com a cor do novo tema cobre a tela e depois some
+    const onda = document.createElement('div');
+    onda.setAttribute('aria-hidden', 'true');
+    onda.style.cssText = `position:fixed;inset:0;z-index:9999;pointer-events:none;background:${dark ? '#0A1120' : '#FFFFFF'};clip-path:${de}`;
+    document.body.appendChild(onda);
+    onda.animate({ clipPath: [de, ate] }, { duration: DUR, easing: EASE, fill: 'forwards' }).finished.then(() => {
+      setTheme(dark);
+      return onda.animate({ opacity: [1, 0] }, { duration: 300, fill: 'forwards' }).finished;
+    }).finally(() => { onda.remove(); fim(); });
   });
 
   document.addEventListener('keydown', (e) => {
