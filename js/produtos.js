@@ -29,6 +29,7 @@ const POL = 'assets/img/produtos/polpas/';
 const QJ = 'assets/img/produtos/queijos/';
 const BB = 'assets/img/produtos/bebidas/';
 const CP = 'assets/img/produtos/complementos/';
+const MS = 'assets/img/produtos/massas/';
 
 window.CATALOGO = [
   /* ------------------------------------------------------------- AÇAÍ */
@@ -262,10 +263,10 @@ window.CATALOGO = [
   /* ---------------------------------------------- QUEIJOS E BEBIDAS */
   {
     id: 'queijos',
-    nome: 'Queijos',
+    nome: 'Queijos e Massas',
     icone: 'queijos',
     status: 'ativo',
-    resumo: 'Queijos finos, de coalho e requeijões.',
+    resumo: 'Queijos finos, requeijões e massas de pastel.',
     grupos: [
       {
         id: 'queijos-pecas',
@@ -289,7 +290,19 @@ window.CATALOGO = [
         produtos: [
           { nome: 'Requeijão Cremoso com Queijo Azul', volume: '200 g', descricao: '', marca: 'Président', imagem: QJ + 'creme-azul-president.png' },
           { nome: 'Creme de Ricota', volume: '200 g', descricao: '', marca: 'Président', imagem: QJ + 'creme-ricota-president.png' },
-          { nome: 'Requeijão em Barra', volume: 'Barra', descricao: '', marca: 'Dois Irmãos', imagem: QJ + 'requeijao-barra-dois-irmaos.png' }
+          { nome: 'Requeijão em Barra', volume: 'Barra', descricao: '', marca: 'Dois Irmãos', imagem: QJ + 'requeijao-barra-dois-irmaos.png' },
+          { nome: 'Requeijão Cremoso Sabor Cheddar', volume: '1,5 kg', descricao: '', marca: 'Sabor da Serra', imagem: QJ + 'requeijao-cheddar-sabor-da-serra.png' },
+          { nome: 'Dia a Dia! Linha Forneria', volume: 'Pacote', descricao: 'Mistura de requeijão, gordura vegetal e amido, sabor requeijão.', marca: 'Sr. da Serra', imagem: QJ + 'requeijao-dia-a-dia-sr-da-serra.png' }
+        ]
+      },
+      {
+        id: 'massas-pastel',
+        titulo: 'Massas de pastel',
+        rotulo: 'Massas',
+        produtos: [
+          { nome: 'Massa de Pastel Redonda', volume: '500 g', descricao: '', marca: 'Murucci', imagem: MS + 'massa-pastel-murucci-500g.png' },
+          { nome: 'Massa de Pastel Retangular', volume: '1 kg', descricao: '', marca: 'Murucci', imagem: MS + 'massa-pastel-murucci-1kg.png' },
+          { nome: 'Massa de Pastel em Rolo', volume: '1 kg', descricao: '', marca: 'Murucci', imagem: MS + 'massa-pastel-murucci-1kg-rolo.png' }
         ]
       }
     ]
