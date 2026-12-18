@@ -293,6 +293,37 @@
   $('#clearSearch').addEventListener('click', () => { search.value = heroSearch.value = ''; runSearch(''); search.focus(); });
   $('#openSearch').addEventListener('click', () => { goCatalog(true); });
 
+  /* ---------- modo noturno: o novo tema se espalha em círculo a partir do botão ---------- */
+  const themeBtn = $('#themeBtn');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.setAttribute('aria-label', dark ? 'Voltar ao modo claro' : 'Ativar modo noturno');
+    if (themeMeta) themeMeta.content = dark ? '#0A1120' : '#E11D2E';
+  };
+  const setTheme = (dark) => {
+    if (dark) document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('ops-tema', dark ? 'escuro' : 'claro'); } catch (e) {}
+    syncTheme();
+  };
+  syncTheme();
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    if (reduce || !document.startViewTransition) { setTheme(dark); return; }
+    const r = themeBtn.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const t = document.startViewTransition(() => setTheme(dark));
+    t.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${raio}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
+  });
+
   document.addEventListener('keydown', (e) => {
     const typing = /input|textarea/i.test(document.activeElement.tagName);
     if (e.key === '/' && !typing) { e.preventDefault(); goCatalog(true); }
