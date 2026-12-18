@@ -138,10 +138,13 @@
     return `<div class="media__art">${window.ILUSTRACAO(tipo, p.escala)}</div>${tag}`;
   };
 
+  const PROD = {};   // chave → produto, usado pelo carrinho
   const card = (p, cat, idx) => {
     const busca = norm([p.nome, p.volume, p.marca, p.descricao, cat.nome].join(' '));
+    const key = `${cat.id}|${p.nome}|${p.volume}|${p.marca || ''}`;
+    PROD[key] = { nome: p.nome, volume: p.volume, marca: p.marca || '', imagem: p.imagem, cat: cat.nome };
     return `
-      <article class="card" data-search="${esc(busca)}" data-reveal style="--d:${(idx % 6) * 60}ms">
+      <article class="card" data-search="${esc(busca)}" data-key="${esc(key)}" data-reveal style="--d:${(idx % 6) * 60}ms">
         <div class="card__media ${p.imagem ? 'has-photo' : 'is-art'}${p.estilo === 'foto' ? ' is-framed' : ''}${p.estilo === 'branco' ? ' is-white' : ''}">
           ${media(p, cat)}
           <span class="card__size">${esc(p.volume.length > 8 ? '' : p.volume)}</span>
@@ -151,6 +154,7 @@
           <h4 class="card__title">${esc(p.nome)}</h4>
           <p class="card__meta">${esc(p.volume)}</p>
           ${p.descricao ? `<p class="card__desc">${esc(p.descricao)}</p>` : ''}
+          <div class="card__cart" data-cart-slot></div>
         </div>
       </article>`;
   };
@@ -335,7 +339,7 @@
   }
   menuBtn.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-  window.addEventListener('resize', () => { if (window.innerWidth > 960) closeMenu(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 1160) closeMenu(); });
 
   /* ---------- cabeçalho, barra fixa, voltar ao topo, aba ativa ---------- */
   const topbar = $('.topbar');
@@ -412,4 +416,202 @@
   }
 
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  /* =================================================================
+     CARRINHO — lista de produtos para pedir preços pelo WhatsApp.
+     Não há preços no site: o botão final abre o WhatsApp com a lista.
+     ================================================================= */
+  const CART_KEY = 'ops-carrinho-v1';
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]').filter(i => PROD[i.key] && i.qtd > 0); } catch (e) { cart = []; }
+  const save = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} };
+  const qtdDe = (key) => (cart.find(i => i.key === key) || {}).qtd || 0;
+  const totalItens = () => cart.reduce((n, i) => n + i.qtd, 0);
+
+  const ICON_CART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>';
+  const ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.4-1.1 1.8-.8.4-1.8.3-3.3-.4a9.6 9.6 0 0 1-3.8-3.7c-.8-1.4-.6-2.6-.3-3.3Z" fill="currentColor" stroke="none"/></svg>';
+
+  const stepper = (key, q, small) => `
+    <div class="qty${small ? ' qty--sm' : ''}" data-key="${esc(key)}">
+      <button type="button" data-act="menos" aria-label="Diminuir quantidade">${q === 1 && !small ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>'}</button>
+      <output aria-live="polite">${q}</output>
+      <button type="button" data-act="mais" aria-label="Aumentar quantidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>`;
+
+  const slotHTML = (key) => {
+    const q = qtdDe(key);
+    return q
+      ? `<div class="card__cart-on">${stepper(key, q)}<span class="card__cart-tag">no carrinho</span></div>`
+      : `<button type="button" class="card__add" data-act="add" data-key="${esc(key)}">${ICON_CART}<span>Adicionar<span class="xs-hide"> ao carrinho</span></span></button>`;
+  };
+  const renderSlot = (key) => {
+    $$('.card').forEach(c => { if (c.dataset.key === key) $('[data-cart-slot]', c).innerHTML = slotHTML(key); });
+  };
+  $$('.card').forEach(c => { $('[data-cart-slot]', c).innerHTML = slotHTML(c.dataset.key); });
+
+  /* botão do carrinho no topo + barra flutuante */
+  const cta = $('#ctaHeader');
+  const cartBtn = document.createElement('button');
+  cartBtn.type = 'button'; cartBtn.className = 'icon-btn cart-btn'; cartBtn.id = 'cartBtn';
+  cartBtn.setAttribute('aria-controls', 'cartPanel');
+  cartBtn.innerHTML = ICON_CART + '<span class="cart-btn__n" hidden></span>';
+  cta.parentNode.insertBefore(cartBtn, cta);
+
+  const bar = document.createElement('button');
+  bar.type = 'button'; bar.className = 'cart-bar'; bar.setAttribute('aria-controls', 'cartPanel');
+  document.body.appendChild(bar);
+
+  /* painel lateral */
+  const shade = document.createElement('div');
+  shade.className = 'cart-shade'; shade.hidden = true;
+  const panel = document.createElement('aside');
+  panel.className = 'cart'; panel.id = 'cartPanel'; panel.hidden = true;
+  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', 'cartTitle');
+  panel.innerHTML = `
+    <header class="cart__head">
+      <div>
+        <h2 id="cartTitle">Seu carrinho</h2>
+        <p>Escolha os produtos e peça os preços pelo WhatsApp.</p>
+      </div>
+      <button type="button" class="icon-btn" data-act="fechar" aria-label="Fechar carrinho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="cart__body"><ul class="cart__list" id="cartList"></ul>
+      <div class="cart__empty" id="cartEmpty">
+        <span class="cart__empty-ico">${ICON_CART}</span>
+        <strong>Seu carrinho está vazio</strong>
+        <p>Toque em “Adicionar ao carrinho” nos produtos que você quer orçar.</p>
+        <button type="button" class="btn btn--ghost btn--sm" data-act="fechar">Ver produtos</button>
+      </div>
+    </div>
+    <footer class="cart__foot" id="cartFoot">
+      <label class="cart__field"><span>Seu nome ou estabelecimento <em>(opcional)</em></span>
+        <input id="cartNome" type="text" autocomplete="organization" maxlength="80" placeholder="Ex.: Açaiteria do João"></label>
+      <button type="button" class="btn btn--wa btn--block" data-act="enviar">${ICON_WA}<span>Pedir preços no WhatsApp</span></button>
+      <button type="button" class="cart__clear" data-act="limpar">Esvaziar carrinho</button>
+    </footer>`;
+  document.body.append(shade, panel);
+
+  const nomeIn = $('#cartNome', panel);
+  try { nomeIn.value = localStorage.getItem(CART_KEY + '-nome') || ''; } catch (e) {}
+  nomeIn.addEventListener('input', () => { try { localStorage.setItem(CART_KEY + '-nome', nomeIn.value); } catch (e) {} });
+
+  const renderCart = () => {
+    const n = totalItens();
+    const badge = $('.cart-btn__n', cartBtn);
+    badge.hidden = !n; badge.textContent = n > 99 ? '99+' : n;
+    cartBtn.setAttribute('aria-label', n ? `Abrir carrinho, ${n} ${n === 1 ? 'item' : 'itens'}` : 'Abrir carrinho');
+    bar.innerHTML = `${ICON_CART}<span><strong>${n} ${n === 1 ? 'item' : 'itens'}</strong><span class="xs-hide"> no carrinho</span></span><em>Pedir preços</em>`;
+    bar.classList.toggle('is-visible', n > 0);
+    document.body.classList.toggle('has-cart', n > 0);
+    $('#cartList', panel).innerHTML = cart.map(i => {
+      const p = PROD[i.key];
+      return `<li class="cart-item">
+        <span class="cart-item__pic">${p.imagem ? `<img src="${esc(p.imagem)}" alt="" loading="lazy">` : ICON_CART}</span>
+        <div class="cart-item__txt">
+          ${p.marca ? `<small>${esc(p.marca)}</small>` : ''}
+          <strong>${esc(p.nome)}</strong>
+          <span>${esc(p.volume)}</span>
+        </div>
+        ${stepper(i.key, i.qtd, true)}
+        <button type="button" class="cart-item__rm" data-act="remover" data-key="${esc(i.key)}" aria-label="Remover ${esc(p.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>`;
+    }).join('');
+    $('#cartEmpty', panel).hidden = n > 0;
+    $('#cartFoot', panel).hidden = n === 0;
+    $('.cart__head p', panel).textContent = n
+      ? `${cart.length} ${cart.length === 1 ? 'produto' : 'produtos'} · ${n} ${n === 1 ? 'unidade' : 'unidades'}. Os preços chegam pelo WhatsApp.`
+      : 'Escolha os produtos e peça os preços pelo WhatsApp.';
+  };
+
+  const mudar = (key, delta) => {
+    let it = cart.find(i => i.key === key);
+    if (!it && delta > 0) { it = { key, qtd: 0 }; cart.push(it); }
+    if (!it) return;
+    it.qtd = Math.min(999, it.qtd + delta);
+    if (it.qtd <= 0) cart = cart.filter(i => i !== it);
+    save(); renderSlot(key); renderCart();
+  };
+  const pulse = () => {
+    if (reduce) return;
+    [cartBtn, bar].forEach(el => { el.classList.remove('is-pulse'); el.offsetWidth; el.classList.add('is-pulse'); });
+  };
+
+  /* cliques nos cards */
+  $('#sections').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const key = b.dataset.key || (b.closest('.qty') || {}).dataset?.key;
+    if (!key) return;
+    if (b.dataset.act === 'add') {
+      mudar(key, 1); pulse();
+      const novo = $$('.card').find(c => c.dataset.key === key);
+      const mais = novo && $('[data-act="mais"]', novo);
+      if (mais) mais.focus({ preventScroll: true });
+    } else if (b.dataset.act === 'mais') mudar(key, 1);
+    else if (b.dataset.act === 'menos') {
+      mudar(key, -1);
+      if (!qtdDe(key)) { const c = $$('.card').find(c => c.dataset.key === key); const a = c && $('.card__add', c); if (a) a.focus({ preventScroll: true }); }
+    }
+  });
+
+  /* abrir / fechar */
+  let ultimoFoco = null;
+  const abrir = () => {
+    ultimoFoco = document.activeElement;
+    shade.hidden = false; panel.hidden = false;
+    requestAnimationFrame(() => { shade.classList.add('is-open'); panel.classList.add('is-open'); });
+    document.body.classList.add('cart-open');
+    cartBtn.setAttribute('aria-expanded', 'true');
+    setTimeout(() => $('[data-act="fechar"]', panel).focus(), reduce ? 0 : 80);
+  };
+  const fechar = () => {
+    shade.classList.remove('is-open'); panel.classList.remove('is-open');
+    document.body.classList.remove('cart-open');
+    cartBtn.setAttribute('aria-expanded', 'false');
+    setTimeout(() => { shade.hidden = true; panel.hidden = true; }, reduce ? 0 : 320);
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus({ preventScroll: true });
+  };
+  cartBtn.addEventListener('click', abrir);
+  bar.addEventListener('click', abrir);
+  shade.addEventListener('click', fechar);
+  document.addEventListener('keydown', (e) => {
+    if (panel.hidden) return;
+    if (e.key === 'Escape') fechar();
+    if (e.key === 'Tab') {
+      const f = $$('button, input, a[href]', panel).filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  const mensagem = () => {
+    const linhas = cart.map(i => {
+      const p = PROD[i.key];
+      return `• ${i.qtd}x ${p.nome} — ${p.volume}${p.marca ? ` (${p.marca})` : ''}`;
+    });
+    const nome = nomeIn.value.trim();
+    return ['Olá, Ops! Distribuidora! Montei um carrinho no catálogo e gostaria de saber os preços destes produtos:', '', ...linhas, '',
+      nome ? `Nome/estabelecimento: ${nome}` : '', 'Obrigado!'].filter((l, idx, arr) => !(l === '' && arr[idx - 1] === '')).join('\n');
+  };
+
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    const key = b.dataset.key || (b.closest('.qty') || {}).dataset?.key;
+    if (act === 'fechar') fechar();
+    else if (act === 'mais') mudar(key, 1);
+    else if (act === 'menos') mudar(key, -1);
+    else if (act === 'remover') { const it = cart.find(i => i.key === key); if (it) mudar(key, -it.qtd); }
+    else if (act === 'limpar') {
+      const keys = cart.map(i => i.key); cart = []; save(); keys.forEach(renderSlot); renderCart();
+    } else if (act === 'enviar') {
+      if (!cart.length) return;
+      window.open(`https://wa.me/${EMP.whatsapp}?text=${encodeURIComponent(mensagem())}`, '_blank', 'noopener');
+    }
+    if (!panel.hidden && !cart.length && act !== 'fechar') { const v = $('#cartEmpty [data-act="fechar"]', panel); if (v) v.focus(); }
+  });
+
+  renderCart();
 })();
