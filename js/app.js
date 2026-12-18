@@ -90,8 +90,43 @@
   $$('#catsGrid [data-wa]').forEach(a => { a.href = waURL; a.target = '_blank'; a.rel = 'noopener'; });
 
   /* ---------- barra de categorias do catálogo ---------- */
-  $('#catbarTabs').innerHTML = CAT.map(c =>
-    `<a role="listitem" class="tab ${c.status !== 'ativo' ? 'is-soon' : ''}" href="#${c.id}" data-tab="${c.id}">${icon(c.icone)}<span>${esc(c.nome)}</span></a>`).join('');
+  /* cápsula: cada aba leva a miniatura do primeiro produto com foto; uma pílula desliza até a aba ativa */
+  const thumbOf = (c) => {
+    for (const g of c.grupos) for (const p of g.produtos) if (p.imagem && p.estilo !== 'foto') return p.imagem;
+    return null;
+  };
+  $('#catbarTabs').innerHTML = '<span class="tabs-pill" aria-hidden="true"></span>' + CAT.map(c => {
+    const t = thumbOf(c);
+    const pic = t ? `<span class="tab__thumb"><img src="${esc(t)}" alt="" loading="lazy" decoding="async"></span>`
+                  : `<span class="tab__thumb is-icon">${icon(c.icone)}</span>`;
+    return `<a role="listitem" class="tab ${c.status !== 'ativo' ? 'is-soon' : ''}" href="#${c.id}" data-tab="${c.id}">${pic}<span>${esc(c.nome)}</span></a>`;
+  }).join('');
+  const pill = $('#catbarTabs .tabs-pill');
+  const movePill = (instant) => {
+    const act = $('.tab.is-active');
+    if (!act) { pill.style.opacity = 0; return; }
+    if (instant) pill.style.transition = 'none';
+    pill.style.width = act.offsetWidth + 'px';
+    pill.style.transform = `translateX(${act.offsetLeft}px)`;
+    pill.style.opacity = 1;
+    if (instant) { pill.offsetWidth; pill.style.transition = ''; }
+  };
+  window.addEventListener('resize', () => movePill(true));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => movePill(true));
+
+  /* ---------- título do topo: palavras entram uma a uma, depois um brilho passa ---------- */
+  const title = $('#heroTitle');
+  if (title) {
+    const txt = title.textContent.trim();
+    title.setAttribute('aria-label', txt);
+    title.innerHTML = txt.split(/\s+/).map((w, i) =>
+      `<span class="w" aria-hidden="true" style="--i:${i}"><span>${esc(w)}</span></span>`).join(' ');
+    const shine = () => { title.classList.remove('is-shine'); title.offsetWidth; title.classList.add('is-shine'); };
+    if (!reduce) {
+      setTimeout(shine, 1300);
+      title.addEventListener('pointerenter', shine);
+    }
+  }
 
   /* ---------- seções e cards de produto ---------- */
   const media = (p, cat) => {
@@ -191,8 +226,10 @@
       t.classList.toggle('is-active', on);
       if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
     });
+    movePill();
   }
   mostrar(atual);
+  movePill(true);
 
   /* ---------- animação de entrada (uma vez) ---------- */
   const revealAll = () => $$('[data-reveal]').forEach(el => el.classList.add('is-in'));
